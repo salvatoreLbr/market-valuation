@@ -1,0 +1,2 @@
+equity_risk_premium: http://www.stern.nyu.edu/~adamodar/pc/datasets/ctryprem.xlsx
+wacc_beta: http://www.stern.nyu.edu/~adamodar/pc/datasets/waccEurope.xls

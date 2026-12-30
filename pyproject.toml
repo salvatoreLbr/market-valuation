@@ -1,0 +1,52 @@
+[project]
+name = "market-valuation"
+version = "0.1.0"
+description = ""
+authors = [{name="Salvatore Albore", email="44801947+salvatoreLbr@users.noreply.github.com"}]
+requires-python = ">=3.14, <3.15"
+dependencies = [
+    "SQLAlchemy>0.4.20",
+    "tqdm>4.61.1",
+    "openpyxl>3.0.7",
+    "scipy==1.18.1",
+    "matplotlib==3.10.8",
+    "streamlit==1.68.0",
+    "alembic==1.18.4",
+    "psycopg2-binary==2.9.13",
+    "st-annotated-text>4.0.1",
+    "plotly>5.24.0",
+    "pandas>2.0.4",
+    "yahooquery==2.4.1",
+    "thefuzz>=0.22.1",
+    "fonttools==4.60.2",
+    "protobuf==6.33.5",
+    "requests==2.33.0",
+    "lxml==6.1.0",
+    "mako==1.4.2",
+    "pillow==13.0.0",
+    "urllib3==2.8.0",
+    "bcrypt==5.1.0",
+    "click==8.5.1",
+    "pydantic==2.14.4",
+    "numpy==2.5.5",
+]
+
+[project.scripts]
+company = 'market_valuation.cli:company'
+
+[build-system]
+requires = ["poetry-core>=1.0.0"]
+build-backend = "poetry.core.masonry.api"
+
+[dependency-groups]
+dev = [
+    "pytest==9.0.3",
+    "ruff>=0.9.6",
+]
+
+[tool.pytest.ini_options]
+#: network tests run only on request: uv run pytest -m integration
+addopts = "-m 'not integration'"
+markers = [
+    "integration: tests that use the network (real Yahoo API)",
+]
